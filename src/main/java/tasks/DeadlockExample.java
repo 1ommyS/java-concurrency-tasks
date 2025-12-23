@@ -6,10 +6,14 @@ public class DeadlockExample {
     private final Object lockB = new Object();
 
     public void methodA() {
-        // TODO
+        synchronized (lockB){
+
+        }
     }
 
     public void methodB() {
-        // TODO
+        synchronized (lockA){
+            methodA();
+        }
     }
 }
