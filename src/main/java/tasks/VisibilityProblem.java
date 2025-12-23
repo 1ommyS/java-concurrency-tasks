@@ -4,11 +4,11 @@ package tasks;
 public class VisibilityProblem {
     private int value = 0;
 
-    public void set(int v) {
-        // TODO
+    public synchronized void set(int v) {
+        this.value = v;
     }
 
-    public int get() {
+    public synchronized int get() {
         return value;
     }
 }
