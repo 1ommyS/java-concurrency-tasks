@@ -2,13 +2,13 @@
 package tasks;
 
 public class SafePublication {
-    private Holder holder;
+    private volatile Holder holder;
 
-    public void init() {
-        // TODO
+    public synchronized void init() {
+        holder = new Holder(1,2);
     }
 
-    public Holder getHolder() {
+    public synchronized Holder getHolder() {
         return holder;
     }
 
